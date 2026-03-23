@@ -23,8 +23,10 @@ export const getNote = async (id) =>{
 }
 
 //생성
-export const createNote = async (data) =>{
-    const res = await api.post("/notes", data);
+export const createNote = async (formData) =>{
+    const res = await api.post("/notes", formData,{
+        headers:{"Content-Type":"multipart/form-data",}
+    });
     return res.data;
 }
 
